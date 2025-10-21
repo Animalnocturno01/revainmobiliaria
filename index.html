@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inmobiliaria Reva | Propiedades Exclusivas</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración para usar la fuente Inter y el color primario -->
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                // Índigo profesional como color primario
+                'primary': {
+                    500: '#6366f1',
+                    600: '#4f46e5',
+                    700: '#4338ca',
+                },
+              },
+              fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+              },
+            }
+          }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para un look limpio y ejecutivo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc; /* Fondo casi blanco para formalidad */
+            color: #1f2937; /* Texto oscuro */
+        }
+        .section-padding {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        
+        /* Estilos para el Chatbot */
+        #chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+        .bot-message {
+            align-self: flex-start;
+            background-color: #e0f2fe; /* Azul claro */
+            color: #0c4a6e;
+            padding: 10px 15px;
+            border-radius: 18px 18px 18px 4px;
+            max-width: 90%;
+            line-height: 1.4;
+        }
+        .user-message {
+            align-self: flex-end;
+            background-color: #6366f1; /* Primary color */
+            color: white;
+            padding: 10px 15px;
+            border-radius: 18px 18px 4px 18px;
+            max-width: 90%;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- 1. Cabecera (Header) - Fija y formal -->
+    <header class="bg-white shadow-lg sticky top-0 z-10 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo/Nombre de la Empresa -->
+                <a href="#" class="text-3xl font-extrabold text-primary-700 hover:text-primary-600 transition duration-300 tracking-wider">
+                    REVA <span class="text-gray-500 font-light text-xl">Inmobiliaria</span>
+                </a>
+                
+                <!-- Navegación Principal -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-primary-600 font-semibold transition duration-300 py-5 border-b-2 border-transparent hover:border-primary-600">Inicio</a>
+                    <a href="#venta" class="text-gray-700 hover:text-primary-600 font-semibold transition duration-300 py-5 border-b-2 border-transparent hover:border-primary-600">Venta</a>
+                    <a href="#renta" class="text-gray-700 hover:text-primary-600 font-semibold transition duration-300 py-5 border-b-2 border-transparent hover:border-primary-600">Renta</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-primary-600 font-semibold transition duration-300 py-5 border-b-2 border-transparent hover:border-primary-600">Contacto</a>
+                </nav>
+
+                <!-- Botón de Menú (Solo para móviles) -->
+                <button id="menu-button" class="md:hidden text-gray-500 hover:text-primary-600 focus:outline-none p-2 rounded-lg transition duration-300">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <a href="#inicio" class="block px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-primary-600">Inicio</a>
+            <a href="#venta" class="block px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-primary-600">Venta</a>
+            <a href="#renta" class="block px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-primary-600">Renta</a>
+            <a href="#contacto" class="block px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-primary-600">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow">
+        
+        <!-- 2. Sección Héroe/Principal (Hero Section) - Profesional y de impacto -->
+        <section id="inicio" class="section-padding bg-white/90">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-sm font-bold uppercase text-primary-600 mb-2 tracking-widest">Inmobiliaria Reva</p>
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-gray-900 mb-6 leading-tight">
+                    Encuentre su Próxima Inversión Inmobiliaria
+                </h1>
+                <p class="text-xl text-gray-600 mb-10 max-w-4xl mx-auto">
+                    Con más de una década de experiencia, Reva le ofrece una gestión ejecutiva y transparente para la **venta** y **renta** de propiedades de alto valor. Su patrimonio está en manos expertas.
+                </p>
+                <!-- Botones de Llamada a la Acción (CTA) -->
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#venta" class="inline-block px-10 py-4 text-lg font-bold text-white bg-primary-600 rounded-lg shadow-xl hover:bg-primary-700 transition duration-300 transform hover:scale-105">
+                        Ver Propiedades en Venta
+                    </a>
+                    <a href="#contacto" class="inline-block px-10 py-4 text-lg font-bold text-primary-600 bg-white border-2 border-primary-600 rounded-lg shadow-lg hover:bg-primary-50 transition duration-300 transform hover:scale-105">
+                        Agenda una Cita
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Sección de Servicios - Venta y Renta -->
+        <section id="servicios" class="section-padding bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-gray-900">
+                        Nuestros Servicios Exclusivos
+                    </h2>
+                    <p class="mt-4 text-xl text-gray-600">
+                        Una solución integral para cada necesidad inmobiliaria.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12">
+                    
+                    <!-- Bloque de Venta -->
+                    <div id="venta" class="bg-white p-8 sm:p-12 rounded-2xl shadow-2xl border-t-4 border-primary-600 hover:shadow-primary-300/50 transition duration-500">
+                        <div class="text-primary-600 mb-6">
+                            <!-- Icono de Casa (Venta) -->
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6m-6 0h-2M9 21h6"></path></svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-4">Venta de Propiedades</h3>
+                        <p class="text-gray-600 mb-6 text-lg">
+                            Le ofrecemos un análisis de mercado riguroso, estrategias de comercialización dirigidas y una presentación profesional de su inmueble. Desde residencias de lujo hasta oportunidades de inversión comercial.
+                        </p>
+                        <ul class="space-y-3 text-gray-700 list-inside text-base">
+                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Valoración Ejecutiva</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Promoción Dirigida</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Asesoría Legal y Fiscal</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bloque de Renta -->
+                    <div id="renta" class="bg-white p-8 sm:p-12 rounded-2xl shadow-2xl border-t-4 border-primary-600 hover:shadow-primary-300/50 transition duration-500">
+                        <div class="text-primary-600 mb-6">
+                            <!-- Icono de Llave (Renta) -->
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V9a2 2 0 012-2h2zM7 11a3 3 0 016 0V5a3 3 0 01-6 0v6z"></path></svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-4">Renta de Inmuebles</h3>
+                        <p class="text-gray-600 mb-6 text-lg">
+                            Aseguramos una ocupación rápida y confiable, seleccionando inquilinos de alto perfil y administrando el contrato y mantenimiento de manera eficiente para proteger su inversión.
+                        </p>
+                        <ul class="space-y-3 text-gray-700 list-inside text-base">
+                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Selección Rigurosa de Inquilinos</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Administración y Cobranza</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-green-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>Reportes Financieros Periódicos</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. Sección de Contacto (Chatbot y Calendario) -->
+        <section id="contacto" class="section-padding bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-gray-900">
+                        Chatbot de Asesoría Inmobiliaria
+                    </h2>
+                    <p class="mt-4 text-xl text-gray-600">
+                        Hable con nuestro asistente virtual para iniciar la recopilación de datos de contacto y detalles de su requerimiento.
+                    </p>
+                </div>
+                
+                <!-- Contenedor del Chatbot -->
+                <div class="bg-gray-50 p-6 sm:p-10 rounded-2xl shadow-xl border border-gray-200">
+                    
+                    <!-- Área de Mensajes del Chatbot -->
+                    <div id="chat-container" class="mb-4 shadow-inner">
+                        <!-- Los mensajes se insertarán aquí por JS -->
+                    </div>
+
+                    <!-- Formulario de Entrada del Chatbot -->
+                    <form id="chat-form" class="flex space-x-3" onsubmit="handleFormSubmit(event)">
+                        <input type="text" id="chat-input" placeholder="Escriba aquí su respuesta o mensaje..." class="flex-grow px-4 py-3 border border-gray-300 rounded-xl shadow-sm focus:ring-primary-500 focus:border-primary-500 transition duration-150" required>
+                        <button type="submit" id="send-button" class="flex-shrink-0 px-6 py-3 text-white bg-primary-600 rounded-xl shadow-lg hover:bg-primary-700 transition duration-300 transform hover:scale-[1.01]">
+                            Enviar
+                        </button>
+                    </form>
+
+                    <!-- Contenedor para la salida final (datos a copiar) -->
+                    <div id="final-output" class="mt-6 p-4 rounded-lg bg-yellow-100 border border-yellow-300 text-yellow-800 hidden text-left font-medium"></div>
+                </div>
+                
+                <!-- Bloque del Calendario de Google Inscrustado -->
+                <div id="calendar-anchor" class="mt-12 text-center pt-8">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-6">
+                        Agende su Cita Directamente
+                    </h3>
+                    <p class="mb-6 text-gray-600">
+                        Utilice nuestro calendario en tiempo real para seleccionar una hora disponible en la que podamos brindarle asesoría.
+                    </p>
+                    <!-- Contenedor responsive para el calendario -->
+                    <div class="overflow-hidden rounded-xl shadow-2xl border border-gray-300" style="aspect-ratio: 800/600; width: 100%;">
+                        <!-- IFRAME PROPORCIONADO POR EL USUARIO -->
+                        <iframe src="https://calendar.google.com/calendar/embed?src=a6dd9da422a0142f5fc1bd39021f7e434906eda1ff9134f537183065d711ad32%40group.calendar.google.com&ctz=America%2FMexico_City" 
+                            style="border:solid 1px #777; width:100%; height:100%;" 
+                            frameborder="0" 
+                            scrolling="no">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. Pie de Página (Footer) - Formal -->
+    <footer class="bg-gray-900 text-white mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-gray-400">
+                &copy; 2025 Inmobiliaria Reva. Todos los derechos reservados. | Asesoría Inmobiliaria Ejecutiva.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript para la interactividad y el manejo del Chatbot -->
+    <script>
+        
+        // ------------------------------------------------------------------------------------------------
+        // LÓGICA DE INTERFAZ Y EVENTOS
+        // ------------------------------------------------------------------------------------------------
+
+        // Funcionalidad del Menú Móvil
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); });
+        });
+        
+        // ------------------------------------------------------------------------------------------------
+        // LÓGICA DEL CHATBOT CONVERSACIONAL (REVA Assistant)
+        // ------------------------------------------------------------------------------------------------
+
+        // 1: Nombre, 2: Teléfono, 3: Email, 4: Interés Principal (Comprar/Vender/Rentar), 5: Preguntas de Detalle, 6: Completo
+        let chatState = 0; 
+        
+        const userData = {
+            fullName: null,
+            phone: null,
+            email: null,
+            interest: null, // 'Comprar', 'Vender', 'Rentar'
+            step: 0,        // Contador de preguntas específicas (1, 2, 3)
+            details: {}     // Respuestas a las preguntas específicas
+        };
+
+        const chatContainer = document.getElementById('chat-container');
+        const chatInput = document.getElementById('chat-input');
+        const finalOutput = document.getElementById('final-output');
+
+        // Definición de las preguntas específicas
+        const questions = {
+            'Comprar': [
+                "¿En qué zona estás buscando comprar?",
+                "¿Cuál es tu rango de precio (ej. $1M - $3M MXN)?",
+                "¿Qué tipo de propiedad te interesa (ej. Casa, Departamento, Terreno)?"
+            ],
+            'Vender': [
+                "¿En qué zona o colonia está ubicada la propiedad que desea vender?",
+                "¿De qué tipo es su propiedad (ej. Casa, Oficina, Bodega)?",
+                "¿Cuál es el precio aproximado que espera obtener por ella?"
+            ],
+            'Rentar': [
+                "¿En qué área o colonia te gustaría rentar?",
+                "¿Cuál es tu presupuesto mensual (ej. $8,000 - $15,000 MXN)?",
+                "¿Qué tipo de inmueble necesitas (ej. Estudio, Casa pequeña, Loft)?"
+            ]
+        };
+
+        // Función auxiliar para agregar mensajes al contenedor
+        function appendMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            // Usamos innerHTML para permitir negritas en el mensaje final del bot
+            if (sender === 'bot' && text.includes('**')) {
+                 messageDiv.innerHTML = text;
+            } else {
+                 messageDiv.textContent = text;
+            }
+            messageDiv.className = sender === 'bot' ? 'bot-message max-w-[80%]' : 'user-message max-w-[80%]';
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight; // Scroll al último mensaje
+        }
+
+        // Función para manejar las preguntas específicas
+        function handleInterestQuestions(message) {
+            const interest = userData.interest;
+            const step = userData.step;
+            const currentQuestions = questions[interest];
+
+            // 1. Guardar la respuesta anterior (si no es la primera pregunta)
+            if (step > 0) {
+                // Usamos el texto de la pregunta como clave para guardar la respuesta
+                const prevQuestion = currentQuestions[step - 1];
+                // Quitamos signos de interrogación y dos puntos para usar como clave limpia
+                userData.details[prevQuestion.replace(/(\?|:)/g, '').trim()] = message.trim(); 
+            }
+            
+            // 2. Revisar si hay más preguntas
+            if (step < currentQuestions.length) {
+                // Hay más preguntas: Aumentar paso y preguntar
+                const nextQuestion = currentQuestions[step];
+                appendMessage('bot', nextQuestion);
+                userData.step = step + 1; // Avanzamos al siguiente paso
+            } else {
+                // No hay más preguntas: Transicionar a estado final
+                chatState = 6;
+                generateFinalOutput();
+            }
+        }
+
+        // Función para generar la salida final y bloquear el input
+        function generateFinalOutput() {
+            appendMessage('bot', '¡Datos de contacto y requerimiento recopilados con éxito!');
+            appendMessage('bot', 'A continuación, encontrará un resumen de la información capturada. Para completar su solicitud, por favor **copie el texto que aparece en el recuadro amarillo** y péguelo en el chat principal.');
+            appendMessage('bot', 'Al recibirlo, yo, como su asistente, generaré inmediatamente el **Reporte de Asesoría en formato PDF/LaTeX** y lo guardaré en su carpeta `prospectos` de archivos.');
+            
+            // Construir la cadena de datos final
+            let finalData = `**Reporte de Asesoría Solicitado**\n\n--- DATOS DE CONTACTO ---\nNombre: ${userData.fullName}\nTeléfono: ${userData.phone}\nEmail: ${userData.email}\n\n--- REQUERIMIENTO: ${userData.interest.toUpperCase()} ---\n`;
+            
+            // Agregar detalles de interés
+            for (const key in userData.details) {
+                finalData += `${key}: ${userData.details[key]}\n`;
+            }
+
+            // Mostrar la salida final para copiar
+            finalOutput.innerHTML = `**COPIE ESTO:**<br><br><pre class="whitespace-pre-wrap font-mono text-sm p-3 bg-white rounded-lg">${finalData}</pre>`;
+            finalOutput.classList.remove('hidden');
+
+            chatInput.disabled = true;
+            document.getElementById('send-button').disabled = true;
+        }
+
+
+        // Función para iniciar la conversación
+        function initChat() {
+            appendMessage('bot', '¡Hola! Soy el Asistente Virtual de Inmobiliaria Reva. Para generar su reporte PDF de asesoría, necesito recopilar algunos datos.');
+            setTimeout(() => {
+                appendMessage('bot', 'Comencemos, ¿podría indicarme su nombre completo?');
+                chatState = 1; // Transición a esperar nombre
+            }, 1500);
+        }
+
+        // Función principal de procesamiento de mensajes
+        function processMessage(message) {
+            switch(chatState) {
+                case 1:
+                    // Esperando Nombre
+                    userData.fullName = message.trim();
+                    appendMessage('bot', `Perfecto, ${userData.fullName}. Ahora, por favor, ingrese un número de teléfono (incluyendo clave de país) donde podamos contactarle (ej: +52 55 1234 5678).`);
+                    chatState = 2; 
+                    break;
+                case 2:
+                    // Esperando Teléfono
+                    if (message.trim().length < 8) {
+                        appendMessage('bot', 'El número parece demasiado corto. Por favor, asegúrese de incluir un número válido con clave de país si es necesario.');
+                        return;
+                    }
+                    userData.phone = message.trim();
+                    appendMessage('bot', '¡Excelente! ¿Cuál es el correo electrónico al que debemos enviar la información y el seguimiento?');
+                    chatState = 3; 
+                    break;
+                case 3:
+                    // Esperando Email
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(message.trim())) {
+                        appendMessage('bot', 'Eso no parece un formato de correo electrónico válido. Por favor, verifique y reintente.');
+                        return;
+                    }
+                    userData.email = message.trim();
+                    
+                    // Transición a Interés Principal
+                    appendMessage('bot', `¡Gracias, ${userData.fullName}! Ahora que tengo sus datos, enfoquémonos en su necesidad inmobiliaria.`);
+                    setTimeout(() => {
+                        appendMessage('bot', '¿Está buscando **Comprar**, **Vender** o **Rentar** una propiedad? (Solo conteste una de las tres opciones)');
+                        chatState = 4;
+                    }, 1000);
+                    break;
+                case 4:
+                    // Esperando Interés Principal (Comprar/Vender/Rentar)
+                    const normalizedMsg = message.trim().toLowerCase();
+                    let interestKey = null;
+
+                    if (normalizedMsg.includes('comprar')) interestKey = 'Comprar';
+                    else if (normalizedMsg.includes('vender')) interestKey = 'Vender';
+                    else if (normalizedMsg.includes('rentar')) interestKey = 'Rentar';
+
+                    if (interestKey) {
+                        userData.interest = interestKey;
+                        userData.step = 0; // Reiniciamos el contador de preguntas
+                        appendMessage('bot', `Entendido, usted está interesado en **${interestKey}**.`);
+                        chatState = 5; // Transición a preguntas de detalle
+                        // Procesamos la primera pregunta de detalle
+                        handleInterestQuestions(''); // Pasamos string vacío porque no hay respuesta previa
+                    } else {
+                        appendMessage('bot', 'Por favor, indique claramente si su interés es **Comprar**, **Vender** o **Rentar**.');
+                    }
+                    break;
+                case 5:
+                    // Esperando Preguntas de Detalle (Q1, Q2, Q3)
+                    if (message.trim() === '') {
+                         appendMessage('bot', 'Por favor, ingrese su respuesta para continuar.');
+                         return;
+                    }
+                    handleInterestQuestions(message);
+                    break;
+                case 6:
+                    // Completo
+                    appendMessage('bot', 'Ya completamos la recolección de datos. Por favor, pegue la información generada en el chat principal para que pueda procesar el reporte PDF.');
+                    break;
+                default:
+                    // Estado inesperado, reiniciar chat
+                    initChat();
+                    break;
+            }
+        }
+
+        // Manejo del evento de envío del formulario del chatbot
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const message = chatInput.value.trim();
+            if (message === '') return;
+
+            // Evitar que el usuario siga escribiendo si ya se completó la recolección
+            if (chatState === 6) {
+                 appendMessage('user', message); // Muestra lo que el usuario escribió por si acaso
+                 processMessage(''); // Lanza el mensaje de estado 6 nuevamente
+                 chatInput.value = '';
+                 return;
+            }
+
+            appendMessage('user', message);
+            chatInput.value = ''; // Limpiar input
+            
+            processMessage(message);
+        }
+
+        // Iniciar el chatbot al cargar la página
+        window.onload = initChat;
+        
+    </script>
+</body>
+</html>
